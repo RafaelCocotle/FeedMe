@@ -1,0 +1,20 @@
+from flask import Flask
+from flask_cors import CORS
+from backend.usuarios.routes import usuarios_bp
+from backend.utensilios.routes import utensilios_bp
+from backend.recetas.routes import recetas_bp
+
+app = Flask(__name__)
+CORS(app)
+
+app.register_blueprint(usuarios_bp)
+app.register_blueprint(utensilios_bp)
+app.register_blueprint(recetas_bp)
+
+@app.route("/")
+def index():
+    return {"message": "Bienvenido a FeedMe API"}
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)
+
